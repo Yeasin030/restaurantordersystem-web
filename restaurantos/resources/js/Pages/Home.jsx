@@ -1,28 +1,23 @@
-import React from 'react'
+import React, { useEffect } from 'react'
+
+const frontendImage = (path) => `${window.frontendImageBaseUrl}/${path}`
 
 function Home() {
+  useEffect(() => {
+    if (!window.AOS) {
+      throw new Error('AOS script failed to load.')
+    }
+
+    window.AOS.init({
+      duration: 680,
+      once: true,
+      offset: 55,
+    })
+  }, [])
+
   return (
     <>
-<div>
-  <meta charSet="UTF-8" />
-  <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="author" content="Sarab" />
-  <meta name="description" content="Sarab - Fast Food & Restaurant HTML Template" />
-  <title>Sarab - Fast Food &amp; Restaurant HTML Template</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
-  {/* Bootstrap 5.3 */}
-  <link href="{{ asset('css/bootstrap.min.css') }}" rel="stylesheet" />
-  {/* AOS Animate on Scroll */}
-  <link href="{{ asset('css/aos.css') }}" rel="stylesheet" />
-  {/* Swiper */}
-  <link href="{{ asset('css/swiper-bundle.min.css') }}" rel="stylesheet" />
-  {/* all min css */}
-  <link rel="stylesheet" href="{{ asset('css/all.min.css') }}" />
-  {/* magnific CSS */}
-  <link rel="stylesheet" href="{{ asset('css/magnific-popup.css') }}" />
-  {/* Style CSS */}
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
+            <div>
   {/* ============================================================
    TOP BAR
    ============================================================ */}
@@ -95,25 +90,25 @@ function Home() {
       {/* Categories inside search box */}
       <div className="sovcats">
         <div className="sovcat active" data-cat="all">
-          <img src="{{ asset('frontend/img/all-items.jpg') }}" alt />All Items
+         <img src={frontendImage('menu/1.jpg')} alt="All Items" />
         </div>
         <div className="sovcat" data-cat="burgers">
-          <img src="{{ asset('frontend/img/burgers.jpg') }}" alt />Burgers
+          <img src={frontendImage('menu/1.jpg')} alt="Burgers" />
         </div>
         <div className="sovcat" data-cat="pizza">
-          <img src="{{ asset('img/menu/2.jpg') }}" alt />Pizza
+          <img src={frontendImage('menu/2.jpg')} alt="Pizza"/>
         </div>
         <div className="sovcat" data-cat="chicken">
-          <img src="{{ asset('img/menu/3.jpg') }}" alt />Chicken
+          <img src={frontendImage('menu/3.jpg')} alt="Chicken" />
         </div>
         <div className="sovcat" data-cat="wraps">
-          <img src="{{ asset('img/menu/4.jpg') }}" alt />Wraps
+          <img src={frontendImage('menu/4.jpg')} alt="Wraps" />
         </div>
         <div className="sovcat" data-cat="pasta">
-          <img src="{{ asset('img/menu/5.jpg') }}" alt />Pasta
+          <img src={frontendImage('menu/5.jpg')} alt="Pasta" />
         </div>
         <div className="sovcat" data-cat="desserts">
-          <img src="{{ asset('img/menu/6.jpg') }}" alt />Desserts
+          <img src={frontendImage('menu/6.jpg')} alt="Desserts" />
         </div>
       </div>
       <div className="sovtrend">
@@ -164,7 +159,7 @@ function Home() {
         <div className="col-lg-6">
           <div style={{position: 'relative', textAlign: 'center'}}>
             <div className="hcircle">
-              <img src="{{ asset('img/banner-img.jpg') }}" alt="Burger" />
+              <img src={frontendImage('banner-img.jpg')} alt="Burger" />
             </div>
             <div className="fcard fc1">
               <div className="fcoi r"><i className="fas fa-fire" /></div>
@@ -214,42 +209,42 @@ function Home() {
       <div className="row g-3 justify-content-center">
         <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={0}>
           <div className="catcard active" data-filter="all">
-            <img className="catimg" src="{{ asset('img/category/1.jpg') }}" alt />
+            <img className="catimg" src={frontendImage('category/1.jpg')} alt />
             <div className="catnm">All Items</div>
             <div className="catct">99 items</div>
           </div>
         </div>
         <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={70}>
           <div className="catcard" data-filter="burgers">
-            <img className="catimg" src="{{ asset('img/category/2.jpg') }}" alt />
+            <img className="catimg" src={frontendImage('category/2.jpg')} alt />
             <div className="catnm">Burgers</div>
             <div className="catct">24 items</div>
           </div>
         </div>
         <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={140}>
           <div className="catcard" data-filter="pizza">
-            <img className="catimg" src="{{ asset('img/category/3.jpg') }}" alt />
+            <img className="catimg" src={frontendImage('category/3.jpg')} alt />
             <div className="catnm">Pizza</div>
             <div className="catct">18 items</div>
           </div>
         </div>
         <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={210}>
           <div className="catcard" data-filter="chicken">
-            <img className="catimg" src="{{ asset('img/category/4.jpg') }}" alt />
+            <img className="catimg" src={frontendImage('category/4.jpg')} alt />
             <div className="catnm">Fried Chicken</div>
             <div className="catct">15 items</div>
           </div>
         </div>
         <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={280}>
           <div className="catcard" data-filter="wraps">
-            <img className="catimg" src="{{ asset('img/category/5.jpg') }}" alt />
+            <img className="catimg" src={frontendImage('category/5.jpg')} alt />
             <div className="catnm">Wraps</div>
             <div className="catct">12 items</div>
           </div>
         </div>
         <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={350}>
           <div className="catcard" data-filter="desserts">
-            <img className="catimg" src="{{ asset('img/category/6.jpg') }}" alt />
+            <img className="catimg" src={frontendImage('category/6.jpg')} alt />
             <div className="catnm">Desserts</div>
             <div className="catct">20 items</div>
           </div>
@@ -264,8 +259,8 @@ function Home() {
         <div className="col-lg-5" data-aos="fade-right">
           <div className="astack">
             <div className="aexp"><span className="anum">12+</span><small>Years of<br />Excellence</small></div>
-            <div className="amain"><img src="{{ asset('img/about1.jpg') }}" alt="Restaurant" /></div>
-            <div className="asm"><img src="{{ asset('img/about2.jpg') }}" alt /></div>
+            <div className="amain"><img src={frontendImage('about1.jpg')} alt="Restaurant" /></div>
+            <div className="asm"><img src={frontendImage('about2.jpg')} alt /></div>
           </div>
         </div>
         <div className="col-lg-7" data-aos="fade-left">
@@ -324,9 +319,9 @@ function Home() {
       <div className="row g-4" id="mgrid">
         {/* CARD 1: Burgers */}
         <div className="col-sm-6 col-lg-4 mwrap" data-c="burgers" data-aos="fade-up">
-          <div className="mcard" data-img="img/menu/1.jpg" data-title="Classic Smash Burger" data-cat="Burgers" data-price="$14.99" data-old="$18.99" data-rating="4.9" data-reviews={128} data-cal={620} data-time={12} data-desc="Double smashed patty, cheddar cheese, caramelized onions, house pickles and our legendary special sauce. Made fresh to order on a toasted brioche bun." data-tags="Spicy,Bestseller,Beef">
+          <div className="mcard" data-img={frontendImage('menu/1.jpg')} data-title="Classic Smash Burger" data-cat="Burgers" data-price="$14.99" data-old="$18.99" data-rating="4.9" data-reviews={128} data-cal={620} data-time={12} data-desc="Double smashed patty, cheddar cheese, caramelized onions, house pickles and our legendary special sauce. Made fresh to order on a toasted brioche bun." data-tags="Spicy,Bestseller,Beef">
             <div className="mimg">
-              <img src="{{ asset('img/menu/1.jpg') }}" alt="Smash Burger" />
+              <img src={frontendImage('menu/1.jpg')} alt="Smash Burger" />
               <div className="mbdg hot"><i className="fas fa-star" /> Hot</div>
               <div className="mhrt"><i className="far fa-heart" /></div>
             </div>
@@ -346,9 +341,9 @@ function Home() {
         </div>
         {/* CARD 2: Pizza */}
         <div className="col-sm-6 col-lg-4 mwrap" data-c="pizza" data-aos="fade-up" data-aos-delay={80}>
-          <div className="mcard" data-img="img/menu/2.jpg" data-title="Margherita Royale" data-cat="Pizza" data-price="$19.99" data-old="$24.99" data-rating="4.8" data-reviews={95} data-cal={480} data-time={18} data-desc="San Marzano tomatoes, fresh buffalo mozzarella, fragrant basil leaves, drizzled with Italian truffle oil on a hand-stretched sourdough base." data-tags="Vegetarian,New,Italian">
+          <div className="mcard" data-img={frontendImage('menu/2.jpg')} data-title="Margherita Royale" data-cat="Pizza" data-price="$19.99" data-old="$24.99" data-rating="4.8" data-reviews={95} data-cal={480} data-time={18} data-desc="San Marzano tomatoes, fresh buffalo mozzarella, fragrant basil leaves, drizzled with Italian truffle oil on a hand-stretched sourdough base." data-tags="Vegetarian,New,Italian">
             <div className="mimg">
-              <img src="{{ asset('img/menu/2.jpg') }}" alt="Pizza" />
+              <img src={frontendImage('menu/2.jpg')} alt="Pizza" />
               <div className="mbdg new"><i className="fas fa-star" /> New</div>
               <div className="mhrt"><i className="far fa-heart" /></div>
             </div>
@@ -368,9 +363,9 @@ function Home() {
         </div>
         {/* CARD 3: Chicken */}
         <div className="col-sm-6 col-lg-4 mwrap" data-c="chicken" data-aos="fade-up" data-aos-delay={160}>
-          <div className="mcard" data-img="img/menu/3.jpg" data-title="Nashville Hot Chicken" data-cat="Chicken" data-price="$12.99" data-old="$16.99" data-rating={5.0} data-reviews={210} data-cal={710} data-time={15} data-desc="Extra-crispy fried chicken tossed in our signature fiery Nashville spice blend, served with honey drizzle and house pickles on a toasted brioche bun." data-tags="Spicy,Bestseller,Crispy">
+          <div className="mcard" data-img={frontendImage('menu/3.jpg')} data-title="Nashville Hot Chicken" data-cat="Chicken" data-price="$12.99" data-old="$16.99" data-rating={5.0} data-reviews={210} data-cal={710} data-time={15} data-desc="Extra-crispy fried chicken tossed in our signature fiery Nashville spice blend, served with honey drizzle and house pickles on a toasted brioche bun." data-tags="Spicy,Bestseller,Crispy">
             <div className="mimg">
-              <img src="{{ asset('img/menu/3.jpg') }}" alt="Chicken" />
+              <img src={frontendImage('menu/3.jpg')} alt="Chicken" />
               <div className="mbdg"><i className="fas fa-star" /> Best Seller</div>
               <div className="mhrt"><i className="far fa-heart" /></div>
             </div>
@@ -390,9 +385,9 @@ function Home() {
         </div>
         {/* CARD 4: Wraps */}
         <div className="col-sm-6 col-lg-4 mwrap" data-c="wraps" data-aos="fade-up">
-          <div className="mcard" data-img="img/menu/4.jpg" data-title="Loaded Fajita Wrap" data-cat="Wraps" data-price="$10.99" data-old data-rating="4.5" data-reviews={74} data-cal={520} data-time={10} data-desc="Grilled chicken strips, saut�ed bell peppers and onions, sour cream, fresh guacamole and salsa wrapped in a warm flour tortilla with melted cheddar." data-tags="Grilled,Fresh,Mexican">
+          <div className="mcard" data-img={frontendImage('menu/4.jpg')} data-title="Loaded Fajita Wrap" data-cat="Wraps" data-price="$10.99" data-old data-rating="4.5" data-reviews={74} data-cal={520} data-time={10} data-desc="Grilled chicken strips, saut�ed bell peppers and onions, sour cream, fresh guacamole and salsa wrapped in a warm flour tortilla with melted cheddar." data-tags="Grilled,Fresh,Mexican">
             <div className="mimg">
-              <img src="{{ asset('img/menu/4.jpg') }}" alt="Wrap" />
+              <img src={frontendImage('menu/4.jpg')} alt="Wrap" />
               <div className="mhrt"><i className="far fa-heart" /></div>
             </div>
             <div className="mbody">
@@ -411,9 +406,9 @@ function Home() {
         </div>
         {/* CARD 5: Desserts */}
         <div className="col-sm-6 col-lg-4 mwrap" data-c="desserts" data-aos="fade-up" data-aos-delay={80}>
-          <div className="mcard" data-img="img/menu/5.jpg" data-title="Nutella Lava Cake" data-cat="Desserts" data-price="$8.99" data-old="$11.99" data-rating="4.9" data-reviews={56} data-cal={390} data-time={8} data-desc="Warm molten chocolate cake with a gooey Nutella center, served alongside Madagascar vanilla bean ice cream with salted caramel drizzle and fresh berries." data-tags="Sweet,New,Chocolate">
+          <div className="mcard" data-img={frontendImage('menu/5.jpg')} data-title="Nutella Lava Cake" data-cat="Desserts" data-price="$8.99" data-old="$11.99" data-rating="4.9" data-reviews={56} data-cal={390} data-time={8} data-desc="Warm molten chocolate cake with a gooey Nutella center, served alongside Madagascar vanilla bean ice cream with salted caramel drizzle and fresh berries." data-tags="Sweet,New,Chocolate">
             <div className="mimg">
-              <img src="{{ asset('img/menu/5.jpg') }}" alt="Lava Cake" />
+              <img src={frontendImage('menu/5.jpg')} alt="Lava Cake" />
               <div className="mbdg new"><i className="fas fa-star" /> New</div>
               <div className="mhrt"><i className="far fa-heart" /></div>
             </div>
@@ -433,9 +428,9 @@ function Home() {
         </div>
         {/* CARD 6: Pasta */}
         <div className="col-sm-6 col-lg-4 mwrap" data-c="pasta" data-aos="fade-up" data-aos-delay={160}>
-          <div className="mcard" data-img="img/menu/6.jpg" data-title="Truffle Mushroom Pasta" data-cat="Pasta" data-price="$16.99" data-old data-rating="4.9" data-reviews={88} data-cal={560} data-time={20} data-desc="Al dente tagliatelle tossed with mixed wild mushrooms, freshly shaved black truffle, aged parmesan, fresh thyme and a touch of cream in garlic butter." data-tags="Vegetarian,Chef's Pick,Italian">
+          <div className="mcard" data-img={frontendImage('menu/6.jpg')} data-title="Truffle Mushroom Pasta" data-cat="Pasta" data-price="$16.99" data-old data-rating="4.9" data-reviews={88} data-cal={560} data-time={20} data-desc="Al dente tagliatelle tossed with mixed wild mushrooms, freshly shaved black truffle, aged parmesan, fresh thyme and a touch of cream in garlic butter." data-tags="Vegetarian,Chef's Pick,Italian">
             <div className="mimg">
-              <img src="{{ asset('img/menu/6.jpg') }}" alt="Pasta" />
+              <img src={frontendImage('menu/6.jpg')} alt="Pasta" />
               <div className="mbdg hot">Chef's Pick</div>
               <div className="mhrt"><i className="far fa-heart" /></div>
             </div>
@@ -503,7 +498,7 @@ function Home() {
           <div className="spimgw">
             <div className="spglow" />
             <div className="sppbdg"><span className="old">$24.99</span><span className="np">$17.49</span></div>
-            <img src="{{ asset('img/off-img.jpg') }}" alt="Special Burger" />
+            <img src={frontendImage('off-img.jpg')} alt="Special Burger" />
           </div>
         </div>
       </div>
@@ -520,30 +515,30 @@ function Home() {
         <div className="sline" />
       </div>
       <div className="ggrid" data-aos="fade-up">
-        <div className="gitem" data-gi={0} data-gimg="img/portfolio/work1.jpg" data-gtitle="Gourmet Burgers" data-gdesc="Our award-winning smash burgers, hand-crafted with 100% premium beef, aged cheddar and house-made sauces.">
-          <img src="{{ asset('img/portfolio/work1.jpg') }}" alt="Burgers" />
+        <div className="gitem" data-gi={0} data-gimg={frontendImage('portfolio/work1.jpg')} data-gtitle="Gourmet Burgers" data-gdesc="Our award-winning smash burgers, hand-crafted with 100% premium beef, aged cheddar and house-made sauces.">
+          <img src={frontendImage('portfolio/work1.jpg')} alt="Burgers" />
           <div className="gover"><span><i className="fas fa-expand-alt" /> Gourmet Burgers</span></div>
         </div>
-        <div className="gitem" data-gi={1} data-gimg="img/portfolio/work2.jpg" data-gtitle="Wood-Fired Pizza" data-gdesc="Authentic Neapolitan-style pizzas fired at 900deg F in our wood-burning stone oven for the perfect char.">
-          <img src="{{ asset('img/portfolio/work2.jpg') }}" alt="Pizza" />
+        <div className="gitem" data-gi={1} data-gimg={frontendImage('portfolio/work2.jpg')} data-gtitle="Wood-Fired Pizza" data-gdesc="Authentic Neapolitan-style pizzas fired at 900deg F in our wood-burning stone oven for the perfect char.">
+          <img src={frontendImage('portfolio/work2.jpg')} alt="Pizza" />
           <div className="gover"><span><i className="fas fa-expand-alt" /> Wood-Fired Pizza</span></div>
         </div>
-        <div className="gitem" data-gi={2} data-gimg="img/portfolio/work3.jpg" data-gtitle="Crispy Fried Chicken" data-gdesc="Double-brined, hand-battered chicken fried to golden perfection using our 15-spice secret blend.">
-          <img src="{{ asset('img/portfolio/work3.jpg') }}" alt="Chicken" />
+        <div className="gitem" data-gi={2} data-gimg={frontendImage('portfolio/work3.jpg')} data-gtitle="Crispy Fried Chicken" data-gdesc="Double-brined, hand-battered chicken fried to golden perfection using our 15-spice secret blend.">
+          <img src={frontendImage('portfolio/work3.jpg')} alt="Chicken" />
           <div className="gover"><span><i className="fas fa-expand-alt" /> Crispy Fried Chicken</span></div>
         </div>
-        <div className="gitem" data-gi={3} data-gimg="img/portfolio/work4.jpg" data-gtitle="Sweet Desserts" data-gdesc="Handcrafted desserts - from molten lava cakes to artisan ice cream sundaes and seasonal pastries.">
-          <img src="{{ asset('img/portfolio/work4.jpg') }}" alt="Desserts" />
+        <div className="gitem" data-gi={3} data-gimg={frontendImage('portfolio/work4.jpg')} data-gtitle="Sweet Desserts" data-gdesc="Handcrafted desserts - from molten lava cakes to artisan ice cream sundaes and seasonal pastries.">
+          <img src={frontendImage('portfolio/work4.jpg')} alt="Desserts" />
           <div className="gover"><span><i className="fas fa-expand-alt" /> Sweet Desserts</span></div>
         </div>
-        <div className="gitem" data-gi={4} data-gimg="img/portfolio/work5.jpg" data-gtitle="Fresh Wraps & Rolls" data-gdesc="Loaded fresh wraps packed with grilled proteins, crunchy vegetables and our house-made sauces.">
-          <img src="{{ asset('img/portfolio/work5.jpg') }}" alt="Wraps" />
+        <div className="gitem" data-gi={4} data-gimg={frontendImage('portfolio/work5.jpg')} data-gtitle="Fresh Wraps & Rolls" data-gdesc="Loaded fresh wraps packed with grilled proteins, crunchy vegetables and our house-made sauces.">
+          <img src={frontendImage('portfolio/work5.jpg')} alt="Wraps" />
           <div className="gover"><span><i className="fas fa-expand-alt" /> Fresh Wraps &amp; Rolls</span></div>
         </div>
       </div>
     </div>
   </section>
-  {/* FIX 7 GALLERY POPUP */}
+  {/* FIX 7 � GALLERY POPUP */}
   <div id="galPop">
     <div className="gpbox">
       <button className="gpclose" id="gpClose"><i className="fas fa-times" /></button>
@@ -649,7 +644,7 @@ function Home() {
         <div className="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay={0}>
           <div className="chcard">
             <div className="chimg">
-              <img src="img/chefs/1.jpg" alt />
+              <img src={frontendImage('chefs/1.jpg')} alt />
               <div className="chsoc"><a href="#"><i className="fab fa-instagram" /></a><a href="#"><i className="fab fa-facebook-f" /></a><a href="#"><i className="fab fa-twitter" /></a></div>
             </div>
             <div className="chbody">
@@ -662,7 +657,7 @@ function Home() {
         <div className="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay={80}>
           <div className="chcard">
             <div className="chimg">
-              <img src="img/chefs/2.jpg" alt />
+              <img src={frontendImage('chefs/2.jpg')} alt />
               <div className="chsoc"><a href="#"><i className="fab fa-instagram" /></a><a href="#"><i className="fab fa-facebook-f" /></a><a href="#"><i className="fab fa-twitter" /></a></div>
             </div>
             <div className="chbody">
@@ -675,7 +670,7 @@ function Home() {
         <div className="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay={160}>
           <div className="chcard">
             <div className="chimg">
-              <img src="img/chefs/3.jpg" alt />
+              <img src={frontendImage('chefs/3.jpg')} alt />
               <div className="chsoc"><a href="#"><i className="fab fa-instagram" /></a><a href="#"><i className="fab fa-facebook-f" /></a><a href="#"><i className="fab fa-twitter" /></a></div>
             </div>
             <div className="chbody">
@@ -688,7 +683,7 @@ function Home() {
         <div className="col-sm-6 col-lg-3" data-aos="fade-up" data-aos-delay={240}>
           <div className="chcard">
             <div className="chimg">
-              <img src="img/chefs/4.jpg" alt />
+              <img src={frontendImage('chefs/4.jpg')} alt />
               <div className="chsoc"><a href="#"><i className="fab fa-instagram" /></a><a href="#"><i className="fab fa-facebook-f" /></a><a href="#"><i className="fab fa-twitter" /></a></div>
             </div>
             <div className="chbody">
@@ -785,7 +780,7 @@ function Home() {
               <div className="tess"><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /></div>
               <p className="testxt">Honestly the best burgers I've ever had. The smash burger is incredible - perfectly crispy edges, juicy inside, and those pickles! We come every Friday now.</p>
               <div className="tesauth">
-                <img src="img/testimonial/1.jpg" alt />
+                <img src={frontendImage('testimonial/1.jpg')} alt />
                 <div>
                   <div className="tesnm">Monica Wilber</div>
                   <div className="tesrl">Regular Customer</div>
@@ -799,7 +794,7 @@ function Home() {
               <div className="tess"><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /></div>
               <p className="testxt">Ordered delivery and the food arrived hot and fresh in 22 minutes. Portions are generous. Sarab has become my go-to comfort food spot without question.</p>
               <div className="tesauth">
-                <img src="img/testimonial/2.jpg" alt />
+                <img src={frontendImage('testimonial/2.jpg')} alt />
                 <div>
                   <div className="tesnm">Cameron Fox</div>
                   <div className="tesrl">Food Blogger</div>
@@ -813,7 +808,7 @@ function Home() {
               <div className="tess"><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /></div>
               <p className="testxt">The truffle pasta blew my mind. I didn't expect that quality from a fast food place. Great ambiance, super friendly staff. Highly recommended!</p>
               <div className="tesauth">
-                <img src="img/testimonial/3.jpg" alt />
+                <img src={frontendImage('testimonial/3.jpg')} alt />
                 <div>
                   <div className="tesnm">Priya Sharma</div>
                   <div className="tesrl">Food Enthusiast</div>
@@ -827,7 +822,7 @@ function Home() {
               <div className="tess"><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /><i className="fas fa-star" /></div>
               <p className="testxt">Catered our office party of 50 people and everything was flawless. Fresh, delicious, on time and well presented. Nashville chicken was the absolute star!</p>
               <div className="tesauth">
-                <img src="img/testimonial/4.jpg" alt />
+                <img src={frontendImage('testimonial/4.jpg')} alt />
                 <div>
                   <div className="tesnm">David Park</div>
                   <div className="tesrl">Corporate Client</div>
@@ -932,7 +927,7 @@ function Home() {
         <div className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay={0}>
           <div className="blcard">
             <div className="blimg">
-              <img src="img/blog/1.jpg" alt />
+              <img src={frontendImage('blog/1.jpg')} alt />
               <div className="bldatebdg"><span className="bd">14</span><span className="bm">Mar</span></div>
             </div>
             <div className="blbody">
@@ -946,7 +941,7 @@ function Home() {
         <div className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay={80}>
           <div className="blcard">
             <div className="blimg">
-              <img src="img/blog/2.jpg" alt />
+              <img src={frontendImage('blog/2.jpg')} alt />
               <div className="bldatebdg"><span className="bd">28</span><span className="bm">Feb</span></div>
             </div>
             <div className="blbody">
@@ -960,7 +955,7 @@ function Home() {
         <div className="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay={160}>
           <div className="blcard">
             <div className="blimg">
-              <img src="img/blog/3.jpg" alt />
+              <img src={frontendImage('blog/3.jpg')} alt />
               <div className="bldatebdg"><span className="bd">05</span><span className="bm">Jan</span></div>
             </div>
             <div className="blbody">
@@ -1136,6 +1131,7 @@ function Home() {
   {/* CounterUp */}
   {/* Main js */}
 </div>
+
 
 
     
