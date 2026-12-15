@@ -8,10 +8,20 @@ use Inertia\Inertia;
 Route::get('/', function () {
     return Inertia::render('Home');
 });
+Route::get('/menu', function () {
+    return Inertia::render('Menu');
+});
+Route::get('/reservation', function () {
+    return Inertia::render('Reservation');
+});
+Route::get('/chefs', function () {
+    return Inertia::render('Chefs');
+});
+Route::get('/reviews', function () {
+    return Inertia::render('Reviews');
+});
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
