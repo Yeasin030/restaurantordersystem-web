@@ -11,6 +11,9 @@ Route::get('/', function () {
 Route::get('/menu', function () {
     return Inertia::render('Menu');
 });
+Route::get('/checkout', function () {
+    return Inertia::render('Checkout');
+});
 Route::get('/reservation', function () {
     return Inertia::render('Reservation');
 });

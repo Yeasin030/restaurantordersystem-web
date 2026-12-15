@@ -1,7 +1,44 @@
 import DeafultLayout from '@/Layouts/DeafultLayout'
-import React from 'react'
+import { Link } from '@inertiajs/react'
+import React, { useEffect, useState } from 'react'
+import { loadCart, saveCart } from '@/Components/cartStorage'
 
 function Menu() {
+  const [cartItems, setCartItems] = useState(loadCart)
+  const [isCartOpen, setIsCartOpen] = useState(false)
+
+  useEffect(() => {
+    saveCart(cartItems)
+  }, [cartItems])
+
+  const addToCart = (product) => {
+    setCartItems((items) => {
+      const existingItem = items.find((item) => item.id === product.id)
+
+      if (existingItem) {
+        return items.map((item) =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        )
+      }
+
+      return [...items, { ...product, quantity: 1 }]
+    })
+    setIsCartOpen(true)
+  }
+
+  const updateQuantity = (productId, change) => {
+    setCartItems((items) =>
+      items
+        .map((item) =>
+          item.id === productId ? { ...item, quantity: item.quantity + change } : item
+        )
+        .filter((item) => item.quantity > 0)
+    )
+  }
+
+  const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0)
+  const cartTotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+
   return (
     <div>
                 <section id="menu">
@@ -39,7 +76,7 @@ function Menu() {
                   <div className="mprice">$14.99 <small>$18.99</small></div>
                   <div className="mstars"><i className="fas fa-star" /> <span style={{color: '#bbb', fontSize: '.7rem'}}>(128)</span></div>
                 </div>
-                <button className="madd" title="View Details"><i className="fas fa-plus" /></button>
+                <button className="madd" title="Add Classic Smash Burger to cart" aria-label="Add Classic Smash Burger to cart" onClick={() => addToCart({ id: 'smash-burger', title: 'Classic Smash Burger', image: '/frontend/img/menu/1.jpg', price: 14.99 })}><i className="fas fa-plus" /></button>
               </div>
             </div>
           </div>
@@ -61,7 +98,7 @@ function Menu() {
                   <div className="mprice">$19.99 <small>$24.99</small></div>
                   <div className="mstars"><i className="fas fa-star" /> <span style={{color: '#bbb', fontSize: '.7rem'}}>(95)</span></div>
                 </div>
-                <button className="madd" title="View Details"><i className="fas fa-plus" /></button>
+                <button className="madd" title="Add Margherita Royale to cart" aria-label="Add Margherita Royale to cart" onClick={() => addToCart({ id: 'margherita-pizza', title: 'Margherita Royale', image: '/frontend/img/menu/2.jpg', price: 19.99 })}><i className="fas fa-plus" /></button>
               </div>
             </div>
           </div>
@@ -83,7 +120,7 @@ function Menu() {
                   <div className="mprice">$12.99 <small>$16.99</small></div>
                   <div className="mstars"><i className="fas fa-star" /> <span style={{color: '#bbb', fontSize: '.7rem'}}>(210)</span></div>
                 </div>
-                <button className="madd" title="View Details"><i className="fas fa-plus" /></button>
+                <button className="madd" title="Add Nashville Hot Chicken to cart" aria-label="Add Nashville Hot Chicken to cart" onClick={() => addToCart({ id: 'nashville-chicken', title: 'Nashville Hot Chicken', image: '/frontend/img/menu/3.jpg', price: 12.99 })}><i className="fas fa-plus" /></button>
               </div>
             </div>
           </div>
@@ -104,7 +141,7 @@ function Menu() {
                   <div className="mprice">$10.99</div>
                   <div className="mstars"><i className="fas fa-star" /> <span style={{color: '#bbb', fontSize: '.7rem'}}>(74)</span></div>
                 </div>
-                <button className="madd" title="View Details"><i className="fas fa-plus" /></button>
+                <button className="madd" title="Add Loaded Fajita Wrap to cart" aria-label="Add Loaded Fajita Wrap to cart" onClick={() => addToCart({ id: 'fajita-wrap', title: 'Loaded Fajita Wrap', image: '/frontend/img/menu/4.jpg', price: 10.99 })}><i className="fas fa-plus" /></button>
               </div>
             </div>
           </div>
@@ -126,7 +163,7 @@ function Menu() {
                   <div className="mprice">$8.99 <small>$11.99</small></div>
                   <div className="mstars"><i className="fas fa-star" /> <span style={{color: '#bbb', fontSize: '.7rem'}}>(56)</span></div>
                 </div>
-                <button className="madd" title="View Details"><i className="fas fa-plus" /></button>
+                <button className="madd" title="Add Nutella Lava Cake to cart" aria-label="Add Nutella Lava Cake to cart" onClick={() => addToCart({ id: 'lava-cake', title: 'Nutella Lava Cake', image: '/frontend/img/menu/5.jpg', price: 8.99 })}><i className="fas fa-plus" /></button>
               </div>
             </div>
           </div>
@@ -148,7 +185,7 @@ function Menu() {
                   <div className="mprice">$16.99</div>
                   <div className="mstars"><i className="fas fa-star" /> <span style={{color: '#bbb', fontSize: '.7rem'}}>(88)</span></div>
                 </div>
-                <button className="madd" title="View Details"><i className="fas fa-plus" /></button>
+                <button className="madd" title="Add Truffle Mushroom Pasta to cart" aria-label="Add Truffle Mushroom Pasta to cart" onClick={() => addToCart({ id: 'mushroom-pasta', title: 'Truffle Mushroom Pasta', image: '/frontend/img/menu/6.jpg', price: 16.99 })}><i className="fas fa-plus" /></button>
               </div>
             </div>
           </div>
@@ -158,7 +195,60 @@ function Menu() {
       <div className="text-center mt-5"><a href="#" className="btn-red"><i className="fas fa-th-large" />View Full Menu</a></div>
     </div>
   </section>
-        
+      <button
+        className="menu-cart-toggle"
+        type="button"
+        aria-label={`Open cart, ${cartCount} items`}
+        aria-expanded={isCartOpen}
+        onClick={() => setIsCartOpen((open) => !open)}
+      >
+        <i className="fas fa-shopping-cart" />
+        <span>My Cart</span>
+        <span className="menu-cart-count">{cartCount}</span>
+      </button>
+
+      {isCartOpen && (
+        <aside className="menu-cart-panel" aria-label="Shopping cart">
+          <div className="menu-cart-header">
+            <div>
+              <h3>Your Cart</h3>
+              <span>{cartCount} {cartCount === 1 ? 'item' : 'items'}</span>
+            </div>
+            <button type="button" aria-label="Close cart" onClick={() => setIsCartOpen(false)}>
+              <i className="fas fa-times" />
+            </button>
+          </div>
+
+          {cartItems.length === 0 ? (
+            <p className="menu-cart-empty">Your cart is empty. Add something delicious!</p>
+          ) : (
+            <>
+              <div className="menu-cart-items">
+                {cartItems.map((item) => (
+                  <div className="menu-cart-item" key={item.id}>
+                    <img src={item.image} alt={item.title} />
+                    <div className="menu-cart-item-info">
+                      <strong>{item.title}</strong>
+                      <span>${item.price.toFixed(2)}</span>
+                      <div className="menu-cart-quantity">
+                        <button type="button" aria-label={`Remove one ${item.title}`} onClick={() => updateQuantity(item.id, -1)}>-</button>
+                        <span>{item.quantity}</span>
+                        <button type="button" aria-label={`Add one ${item.title}`} onClick={() => updateQuantity(item.id, 1)}>+</button>
+                      </div>
+                    </div>
+                    <strong className="menu-cart-line-total">${(item.price * item.quantity).toFixed(2)}</strong>
+                  </div>
+                ))}
+              </div>
+              <div className="menu-cart-total">
+                <span>Subtotal</span>
+                <strong>${cartTotal.toFixed(2)}</strong>
+              </div>
+              <Link href="/checkout" className="menu-cart-checkout">Continue to checkout</Link>
+            </>
+          )}
+        </aside>
+      )}
     </div>
   )
 }
