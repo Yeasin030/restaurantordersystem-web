@@ -1,7 +1,8 @@
-import { Link } from '@inertiajs/react'
+import { Link, usePage } from '@inertiajs/react'
 import React from 'react'
 
 function Navbar() {
+  const user = usePage().props.auth.user
   return (
     <div>
         <nav className="navbar navbar-expand-lg" id="nav">
@@ -31,6 +32,15 @@ function Navbar() {
         <div className="d-flex align-items-center gap-1">
           {/* FIX 1: Search button */}
           <button id="navSearchBtn" title="Search"><i className="fas fa-search" /></button>
+          {user ? (
+            <Link href="/profile" className="nav-link nav-cta" title="Profile">
+              <i className="fas fa-user me-1" />{user.name.split(' ')[0]}
+            </Link>
+          ) : (
+            <Link href="/login" className="nav-link nav-cta">
+              <i className="fas fa-user me-1" />Login
+            </Link>
+          )}
           <Link href="/menu" className="nav-link nav-cta"><i className="fas fa-shopping-bag me-1" />Order Now</Link>
         </div>
       </div>

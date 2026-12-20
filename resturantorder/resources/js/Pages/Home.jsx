@@ -145,49 +145,49 @@ function Home() {
         <div className="sline" />
         <p className="sdesc mx-auto" style={{maxWidth: 480}}>From sizzling burgers to exotic world cuisines - find your favourite in our menu</p>
       </div>
-      <div className="row g-3 justify-content-center">
-        <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={0}>
+      <div className="category-grid">
+        <Link href="/menu?category=all" className="category-grid-link" data-aos="zoom-in" data-aos-delay={0}>
           <div className="catcard active" data-filter="all">
             <img className="catimg" src="/frontend/img/category/1.jpg" alt />
             <div className="catnm">All Items</div>
             <div className="catct">99 items</div>
           </div>
-        </div>
-        <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={70}>
+        </Link>
+        <Link href="/menu?category=burgers" className="category-grid-link" data-aos="zoom-in" data-aos-delay={70}>
           <div className="catcard" data-filter="burgers">
             <img className="catimg" src="/frontend/img/category/2.jpg" alt />
             <div className="catnm">Burgers</div>
             <div className="catct">24 items</div>
           </div>
-        </div>
-        <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={140}>
+        </Link>
+        <Link href="/menu?category=pizza" className="category-grid-link" data-aos="zoom-in" data-aos-delay={140}>
           <div className="catcard" data-filter="pizza">
             <img className="catimg" src="/frontend/img/category/3.jpg" alt />
             <div className="catnm">Pizza</div>
             <div className="catct">18 items</div>
           </div>
-        </div>
-        <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={210}>
+        </Link>
+        <Link href="/menu?category=chicken" className="category-grid-link" data-aos="zoom-in" data-aos-delay={210}>
           <div className="catcard" data-filter="chicken">
             <img className="catimg" src="/frontend/img/category/4.jpg" alt />
             <div className="catnm">Fried Chicken</div>
             <div className="catct">15 items</div>
           </div>
-        </div>
-        <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={280}>
+        </Link>
+        <Link href="/menu?category=wraps" className="category-grid-link" data-aos="zoom-in" data-aos-delay={280}>
           <div className="catcard" data-filter="wraps">
             <img className="catimg" src="/frontend/img/category/5.jpg" alt />
             <div className="catnm">Wraps</div>
             <div className="catct">12 items</div>
           </div>
-        </div>
-        <div className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="zoom-in" data-aos-delay={350}>
+        </Link>
+        <Link href="/menu?category=desserts" className="category-grid-link" data-aos="zoom-in" data-aos-delay={350}>
           <div className="catcard" data-filter="desserts">
             <img className="catimg" src="/frontend/img/category/6.jpg" alt />
             <div className="catnm">Desserts</div>
             <div className="catct">20 items</div>
           </div>
-        </div>
+        </Link>
       </div>
     </div>
   </section>

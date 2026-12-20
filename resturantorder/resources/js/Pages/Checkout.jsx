@@ -28,7 +28,7 @@ function Checkout() {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    setNotice('This checkout demo does not submit your contact details, password, or payment. Your cart remains saved in this browser.')
+    setNotice('This checkout demo does not submit your contact details or payment. Your cart remains saved in this browser.')
   }
 
   return (
@@ -62,14 +62,18 @@ function Checkout() {
                     <label className="flbl" htmlFor="checkout-phone">Phone number *</label>
                     <input className="fctrl" id="checkout-phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" required />
                   </div>
-                  <div className="col-12">
+                  <div className="col-sm-6">
                     <label className="flbl" htmlFor="checkout-email">Email address *</label>
                     <input className="fctrl" id="checkout-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
                   </div>
-                  <div className="col-12">
-                    <label className="flbl" htmlFor="checkout-password">Password *</label>
-                    <input className="fctrl" id="checkout-password" name="password" type="password" autoComplete="new-password" minLength={8} placeholder="At least 8 characters" required />
-                    <small className="checkout-field-note">Use at least 8 characters.</small>
+                  <div className="col-sm-6">
+                    <label className="flbl" htmlFor="checkout-table">Table number *</label>
+                    <select className="fctrl" id="checkout-table" name="table_number" defaultValue="" required>
+                      <option value="" disabled>Select a table</option>
+                      {Array.from({ length: 20 }, (_, index) => index + 1).map((tableNumber) => (
+                        <option value={tableNumber} key={tableNumber}>Table {tableNumber}</option>
+                      ))}
+                    </select>
                   </div>
                 </div>
 
@@ -120,7 +124,7 @@ function Checkout() {
                 <button className="checkout-submit" type="submit" disabled={cartItems.length === 0}>
                   Place order <i className="fas fa-arrow-right" />
                 </button>
-                <p className="checkout-secure-note"><i className="fas fa-lock" /> This demo does not save or send your password or payment details.</p>
+                <p className="checkout-secure-note"><i className="fas fa-lock" /> This demo does not save or send your payment details.</p>
               </form>
             </div>
 

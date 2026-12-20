@@ -19,6 +19,7 @@
         <link href="{{ asset('frontend/css/all.min.css') }}" rel="stylesheet">
         <link href="{{ asset('frontend/css/magnific-popup.css') }}" rel="stylesheet">
         <link href="{{ asset('frontend/css/style.css') }}" rel="stylesheet">
+        <link href="{{ asset('frontend/css/account.css') }}" rel="stylesheet">
 
         <!-- Scripts -->
         @routes

@@ -24,7 +24,7 @@ Route::get('/reviews', function () {
     return Inertia::render('Reviews');
 });
 
-
+Route::middleware('auth')->get('/dashboard', [ProfileController::class, 'edit'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

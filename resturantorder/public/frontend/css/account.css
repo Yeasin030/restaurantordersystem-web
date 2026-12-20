@@ -1,0 +1,351 @@
+:root {
+  --account-ink: #1f2923;
+  --account-muted: #7a817d;
+  --account-red: #e94127;
+  --account-green: #1d4937;
+  --account-cream: #fffaf3;
+  --account-line: #ece8df;
+}
+
+.account-shell {
+  min-height: 760px;
+  padding: 72px 20px;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(233,65,39,.08), transparent 24%),
+    radial-gradient(circle at 88% 80%, rgba(29,73,55,.08), transparent 24%),
+    #f7f4ee;
+}
+
+.account-grid {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.account-sidebar,
+.account-card {
+  border: 1px solid rgba(31,41,35,.07);
+  background: #fff;
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(48,44,37,.08);
+}
+
+.account-sidebar {
+  align-self: start;
+  padding: 28px 20px;
+  position: sticky;
+  top: 110px;
+}
+
+.account-user {
+  text-align: center;
+  padding: 4px 8px 22px;
+  border-bottom: 1px solid var(--account-line);
+}
+
+.account-avatar {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--account-green), #356d55);
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 30px;
+  font-weight: 800;
+  box-shadow: 0 10px 24px rgba(29,73,55,.22);
+}
+
+.account-user h3 {
+  margin: 0 0 4px;
+  color: var(--account-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.account-user p {
+  margin: 0;
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+.account-menu {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.account-menu a,
+.account-menu button {
+  width: 100%;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: transparent;
+  color: #626963;
+  text-decoration: none;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.account-menu a i,
+.account-menu button i {
+  width: 24px;
+  color: #9aa097;
+}
+
+.account-menu a.active,
+.account-menu a:hover {
+  background: #fff3ed;
+  color: var(--account-red);
+}
+
+.account-menu a.active i,
+.account-menu a:hover i {
+  color: var(--account-red);
+}
+
+.account-menu button.logout {
+  color: #a84c43;
+  margin-top: 8px;
+}
+
+.account-main {
+  display: grid;
+  gap: 20px;
+}
+
+.account-card {
+  padding: 30px;
+}
+
+.account-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--account-line);
+}
+
+.account-card-head h2 {
+  margin: 0 0 5px;
+  color: var(--account-ink);
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+}
+
+.account-card-head p {
+  margin: 0;
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+.account-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.account-field.full {
+  grid-column: 1 / -1;
+}
+
+.account-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #454e47;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.account-input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #dfdfd8;
+  border-radius: 11px;
+  background: #fff;
+  padding: 0 14px;
+  color: var(--account-ink);
+  outline: none;
+  transition: .2s ease;
+}
+
+.account-input:focus {
+  border-color: #7ba18f;
+  box-shadow: 0 0 0 4px rgba(29,73,55,.08);
+}
+
+.account-error {
+  margin-top: 6px;
+  color: #c33d32;
+  font-size: 12px;
+}
+
+.account-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.account-primary,
+.account-danger {
+  min-height: 46px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 20px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-primary {
+  background: var(--account-red);
+  box-shadow: 0 8px 18px rgba(233,65,39,.18);
+}
+
+.account-danger {
+  background: #a8433b;
+}
+
+.account-success {
+  color: #28704f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.delete-zone {
+  border: 1px solid #f2d2cd;
+  background: #fffafa;
+}
+
+.login-shell {
+  min-height: 760px;
+  display: grid;
+  place-items: center;
+  padding: 70px 20px;
+  background:
+    linear-gradient(135deg, rgba(29,73,55,.94), rgba(29,73,55,.76)),
+    url("/frontend/img/banner-img.jpg") center/cover;
+}
+
+.login-card {
+  width: min(440px, 100%);
+  border-radius: 24px;
+  background: #fff;
+  padding: 38px;
+  box-shadow: 0 25px 70px rgba(13,29,21,.28);
+}
+
+.login-card h1 {
+  margin: 8px 0 6px;
+  color: var(--account-ink);
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+}
+
+.login-card > p {
+  margin: 0 0 24px;
+  color: var(--account-muted);
+  font-size: 14px;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--account-green);
+  font-weight: 800;
+}
+
+.login-brand i {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1e9;
+  color: var(--account-red);
+}
+
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 0 20px;
+  font-size: 13px;
+}
+
+.login-row label {
+  color: #606860;
+}
+
+.login-row a {
+  color: var(--account-red);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-submit {
+  width: 100%;
+}
+
+.login-register {
+  margin-top: 20px;
+  text-align: center;
+  color: var(--account-muted);
+  font-size: 13px;
+}
+
+.login-register a {
+  color: var(--account-red);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .account-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .account-sidebar {
+    position: static;
+  }
+
+  .account-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .account-shell {
+    padding: 36px 12px;
+  }
+
+  .account-card,
+  .login-card {
+    padding: 22px;
+  }
+
+  .account-form-grid,
+  .account-menu {
+    grid-template-columns: 1fr;
+  }
+
+  .account-field.full {
+    grid-column: auto;
+  }
+
+  .account-card-head {
+    align-items: flex-start;
+  }
+}

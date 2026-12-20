@@ -143,6 +143,7 @@ function filterMenu(cat) {
 
 // Filter buttons
 document.querySelectorAll('.filtbtn').forEach(function(btn) {
+    if (btn.getAttribute('data-react-filter') === 'true') return;
     btn.addEventListener('click', function() {
         filterMenu(this.getAttribute('data-f'));
     });
