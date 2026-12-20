@@ -7,6 +7,25 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Restaurant account roles
+
+The application supports three account roles: `user`, `admin`, and `kitchen`.
+Public registration always creates a `user` account. Only an authenticated
+administrator can create additional `admin` or `kitchen` accounts at
+`/admin/users`. Kitchen accounts can sign in, but a kitchen dashboard is not
+included yet.
+
+To bootstrap the first administrator, set `ADMIN_NAME`, `ADMIN_EMAIL`, and
+`ADMIN_PASSWORD` in `.env`. Use a unique email and a password of at least 12
+characters, then run:
+
+```bash
+php artisan migrate --seed
+```
+
+The seeder refuses to run without valid bootstrap credentials and will not
+promote an existing non-admin account.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

@@ -32,13 +32,26 @@ function Navbar() {
         <div className="d-flex align-items-center gap-1">
           {/* FIX 1: Search button */}
           <button id="navSearchBtn" title="Search"><i className="fas fa-search" /></button>
-          {user ? (
+          {user?.role === 'admin' ? (
+            <Link href={route('admin.dashboard')} className="nav-link nav-cta">
+              <i className="fas fa-user-shield me-1" />Admin
+            </Link>
+          ) : user?.role === 'kitchen' ? (
+            <Link href={route('kitchen.dashboard')} className="nav-link nav-cta">
+              <i className="fas fa-utensils me-1" />Kitchen
+            </Link>
+          ) : user ? (
             <Link href="/profile" className="nav-link nav-cta" title="Profile">
               <i className="fas fa-user me-1" />{user.name.split(' ')[0]}
             </Link>
           ) : (
             <Link href="/login" className="nav-link nav-cta">
               <i className="fas fa-user me-1" />Login
+            </Link>
+          )}
+          {user && (
+            <Link href={route('logout')} method="post" as="button" className="nav-link nav-cta">
+              <i className="fas fa-right-from-bracket me-1" />Log out
             </Link>
           )}
           <Link href="/menu" className="nav-link nav-cta"><i className="fas fa-shopping-bag me-1" />Order Now</Link>
