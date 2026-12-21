@@ -1,0 +1,629 @@
+:root {
+  --kitchen-bg: #f5f6f8;
+  --kitchen-surface: #fff;
+  --kitchen-ink: #252930;
+  --kitchen-muted: #7d858f;
+  --kitchen-line: #e8ebef;
+  --kitchen-orange: #ef6335;
+  --kitchen-orange-dark: #d94d23;
+}
+
+.kitchen-app,
+.kitchen-app * {
+  box-sizing: border-box;
+}
+
+.kitchen-app {
+  min-height: 100vh;
+  background: var(--kitchen-bg);
+  color: var(--kitchen-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+
+.kitchen-topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 22px;
+  padding: 0 30px;
+  border-bottom: 1px solid var(--kitchen-line);
+  background: var(--kitchen-surface);
+}
+
+.kitchen-brand {
+  display: flex;
+  min-width: 190px;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.kitchen-brand-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 9px;
+  background: #fff0e9;
+  color: var(--kitchen-orange-dark);
+}
+
+.kitchen-brand > span:last-child,
+.kitchen-user-name {
+  display: grid;
+  gap: 3px;
+}
+
+.kitchen-brand strong {
+  font-size: 13px;
+}
+
+.kitchen-brand small,
+.kitchen-user-name small {
+  color: var(--kitchen-muted);
+  font-size: 9px;
+}
+
+.kitchen-current-page {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #464c55;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.kitchen-current-page i {
+  color: #a0a5ad;
+  font-size: 8px;
+}
+
+.kitchen-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.kitchen-user-avatar {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff0e9;
+  color: var(--kitchen-orange-dark);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.kitchen-user-name strong {
+  max-width: 150px;
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kitchen-logout {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  margin-left: 8px;
+  place-items: center;
+  border: 1px solid var(--kitchen-line);
+  border-radius: 7px;
+  background: #fff;
+  color: #68717c;
+  cursor: pointer;
+}
+
+.kitchen-logout:hover {
+  border-color: #f0c2b1;
+  background: #fff6f2;
+  color: var(--kitchen-orange-dark);
+}
+
+.kitchen-main {
+  width: min(1520px, 100%);
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.kitchen-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kitchen-eyebrow {
+  color: var(--kitchen-orange-dark);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.kitchen-page-heading h1 {
+  margin: 5px 0;
+  color: var(--kitchen-ink);
+  font-size: 25px;
+  letter-spacing: -.03em;
+}
+
+.kitchen-page-heading p {
+  margin: 0;
+  color: var(--kitchen-muted);
+  font-size: 11px;
+}
+
+.kitchen-live-status {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #e3e7e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #58665d;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.kitchen-flash-status {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #dcefe3;
+  border-radius: 7px;
+  background: #f3fbf5;
+  color: #368252;
+  font-size: 11px;
+}
+
+.kitchen-flash-error {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #efc8c3;
+  border-radius: 7px;
+  background: #fff3f1;
+  color: #a53d33;
+  font-size: 11px;
+}
+
+.kitchen-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.kitchen-summary-card {
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--kitchen-line);
+  border-radius: 9px;
+  background: var(--kitchen-surface);
+  box-shadow: 0 2px 8px rgba(31, 39, 50, .025);
+}
+
+.kitchen-summary-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 8px;
+  background: #fff0e9;
+  color: var(--kitchen-orange-dark);
+  font-size: 12px;
+}
+
+.kitchen-summary-card.preparing .kitchen-summary-icon {
+  background: #fff5e8;
+  color: #bd7a25;
+}
+
+.kitchen-summary-card.ready .kitchen-summary-icon {
+  background: #eaf5ee;
+  color: #388458;
+}
+
+.kitchen-summary-card > span:last-child {
+  display: grid;
+  gap: 4px;
+}
+
+.kitchen-summary-card small {
+  color: var(--kitchen-muted);
+  font-size: 9px;
+}
+
+.kitchen-summary-card strong {
+  font-size: 18px;
+}
+
+.kitchen-refresh-note {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: #8d949d;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.kitchen-order-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.kitchen-order-column {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid var(--kitchen-line);
+  border-radius: 10px;
+  background: #f9fafb;
+}
+
+.kitchen-column-heading {
+  display: flex;
+  min-height: 35px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.kitchen-column-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 6px;
+  background: #fff0e9;
+  color: var(--kitchen-orange-dark);
+  font-size: 10px;
+}
+
+.kitchen-column-icon.preparing {
+  background: #fff5e8;
+  color: #bd7a25;
+}
+
+.kitchen-column-icon.ready {
+  background: #eaf5ee;
+  color: #388458;
+}
+
+.kitchen-column-heading h2 {
+  margin: 0;
+  color: #434a54;
+  font-size: 11px;
+}
+
+.kitchen-column-count {
+  display: grid;
+  min-width: 22px;
+  height: 22px;
+  margin-left: auto;
+  place-items: center;
+  border-radius: 11px;
+  background: #eceff3;
+  color: #59616c;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.kitchen-order-column.pending .kitchen-column-count {
+  background: #fff0e9;
+  color: var(--kitchen-orange-dark);
+}
+
+.kitchen-column-orders {
+  display: grid;
+  gap: 9px;
+}
+
+.kitchen-order-card {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #e8ebef;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(31, 39, 50, .025);
+}
+
+.kitchen-order-card.warning {
+  border-color: #f0d7ae;
+}
+
+.kitchen-order-card.late {
+  border-color: #efb8b2;
+}
+
+.kitchen-order-card-header {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.kitchen-order-card-header > div {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.kitchen-order-number {
+  color: #343a43;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.kitchen-order-customer {
+  overflow: hidden;
+  color: #737b85;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kitchen-order-age {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+}
+
+.kitchen-order-age > small {
+  color: #858d97;
+  font-size: 7px;
+  text-transform: uppercase;
+}
+
+.kitchen-order-timer {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 5px;
+  background: #f1f3f5;
+  color: #59616b;
+  font-family: Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.kitchen-order-timer.warning {
+  background: #fff4e4;
+  color: #a96d1e;
+}
+
+.kitchen-order-timer.late {
+  background: #fff0ee;
+  color: #b44438;
+}
+
+.kitchen-order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 9px 0;
+  color: #828a94;
+  font-size: 8px;
+}
+
+.kitchen-order-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.kitchen-order-items {
+  display: grid;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid #eff0f3;
+  border-bottom: 1px solid #eff0f3;
+}
+
+.kitchen-order-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.kitchen-order-item img {
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.kitchen-order-item-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  border-radius: 5px;
+  background: #fff0e9;
+  color: #e85a2c;
+  font-size: 10px;
+}
+
+.kitchen-order-item-name {
+  overflow: hidden;
+  color: #4a5059;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kitchen-order-item strong {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #353b44;
+  font-size: 9px;
+}
+
+.kitchen-order-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  padding-top: 9px;
+}
+
+.kitchen-order-card-footer > span {
+  color: #737b85;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.kitchen-order-card-footer button {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--kitchen-orange);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.kitchen-order-column.preparing .kitchen-order-card-footer button {
+  background: #c7832b;
+}
+
+.kitchen-order-column.ready .kitchen-order-card-footer button {
+  background: #3e9462;
+}
+
+.kitchen-order-card-footer button:hover {
+  filter: brightness(.94);
+}
+
+.kitchen-order-card-footer button:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.kitchen-column-empty {
+  display: grid;
+  min-height: 120px;
+  align-content: center;
+  justify-items: center;
+  gap: 8px;
+  border: 1px dashed #e2e6eb;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .7);
+  color: #9aa1aa;
+  font-size: 9px;
+}
+
+.kitchen-column-empty i {
+  font-size: 16px;
+}
+
+.kitchen-timer-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 13px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #f4e3db;
+  border-radius: 7px;
+  background: #fff8f4;
+  color: #8e6c5e;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.kitchen-timer-note i {
+  margin-top: 1px;
+  color: var(--kitchen-orange-dark);
+}
+
+@media (max-width: 980px) {
+  .kitchen-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .kitchen-refresh-note {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+  }
+
+  .kitchen-order-board {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen-column-orders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .kitchen-topbar {
+    min-height: 56px;
+    gap: 10px;
+    padding: 0 13px;
+  }
+
+  .kitchen-brand {
+    min-width: 0;
+  }
+
+  .kitchen-current-page,
+  .kitchen-user-name {
+    display: none;
+  }
+
+  .kitchen-main {
+    padding: 20px 13px 30px;
+  }
+
+  .kitchen-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .kitchen-page-heading h1 {
+    font-size: 22px;
+  }
+
+  .kitchen-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .kitchen-refresh-note {
+    grid-column: auto;
+    justify-content: flex-start;
+  }
+
+  .kitchen-column-orders {
+    grid-template-columns: 1fr;
+  }
+}

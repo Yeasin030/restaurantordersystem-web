@@ -2223,6 +2223,40 @@ footer {
   margin-right: 5px;
   color: var(--green);
 }
+.checkout-order-confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 16px;
+  border: 1px solid #cfe7d5;
+  border-radius: 12px;
+  background: #f1faf3;
+  color: #28643a;
+}
+.checkout-order-confirmation > i {
+  margin-top: 2px;
+  font-size: 1.15rem;
+}
+.checkout-order-confirmation span,
+.checkout-order-confirmation strong,
+.checkout-order-confirmation small {
+  display: block;
+}
+.checkout-order-confirmation strong {
+  font-size: 0.9rem;
+}
+.checkout-order-confirmation small {
+  margin-top: 4px;
+  color: #5e8068;
+  font-size: 0.75rem;
+}
+.checkout-field-error {
+  display: block;
+  margin-top: 5px;
+  color: #b42318;
+  font-size: 0.72rem;
+}
 .checkout-summary {
   position: sticky;
   top: 100px;

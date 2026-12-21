@@ -6,133 +6,153 @@ use App\Models\User;
 use Database\Seeders\AdminUserSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
-use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class RoleBasedAccessTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_registration_always_creates_a_user_role(): void
+    public function test_login_redirects_staff_roles_to_their_workspaces(): void
+    {
+        $owner = $this->seedOwner();
+        $this->post('/login', ['email' => $owner->email, 'password' => 'A-Strong-Admin-Password-2026'])
+            ->assertRedirect(route('admin.dashboard'));
+
+        auth()->logout();
+        $kitchen = User::query()->create([
+            'restaurant_id' => $owner->restaurant_id,
+            'branch_id' => $owner->defaultBranchId(),
+            'name' => 'Kitchen Staff',
+            'email' => 'kitchen@example.com',
+            'password' => 'KitchenPassword-2026!',
+            'role' => User::ROLE_KITCHEN,
+            'is_active' => true,
+        ]);
+        $this->post('/login', ['email' => $kitchen->email, 'password' => 'KitchenPassword-2026!'])
+            ->assertRedirect(route('kitchen.dashboard'));
+    }
+
+    public function test_customer_registration_creates_customer_model_and_authenticates_customer_guard(): void
     {
         $this->post('/register', [
             'name' => 'New Customer',
             'email' => 'customer@example.com',
+            'phone' => '555-0101',
             'password' => 'password',
             'password_confirmation' => 'password',
-            'role' => User::ROLE_ADMIN,
-        ])->assertRedirect(route('dashboard', absolute: false));
+            'role' => User::ROLE_OWNER,
+        ])->assertRedirect('/');
+
+        $this->assertAuthenticated('customers');
+        $this->assertDatabaseHas('customers', ['email' => 'customer@example.com', 'phone' => '555-0101']);
+        $this->assertDatabaseMissing('users', ['email' => 'customer@example.com']);
+    }
+
+    public function test_owner_can_create_branch_staff_with_schema_roles(): void
+    {
+        $owner = $this->seedOwner();
+        $branchId = $owner->defaultBranchId();
+
+        $this->actingAs($owner)->post(route('admin.users.store'), [
+            'name' => 'Kitchen Staff',
+            'email' => 'staff-kitchen@example.com',
+            'role' => User::ROLE_KITCHEN,
+            'branch_id' => $branchId,
+            'password' => 'SecureStaffPass2026!',
+            'password_confirmation' => 'SecureStaffPass2026!',
+        ])->assertRedirect(route('admin.users.index'));
 
         $this->assertDatabaseHas('users', [
-            'email' => 'customer@example.com',
-            'role' => User::ROLE_USER,
+            'email' => 'staff-kitchen@example.com',
+            'restaurant_id' => $owner->restaurant_id,
+            'branch_id' => $branchId,
+            'role' => User::ROLE_KITCHEN,
         ]);
     }
 
-    public function test_admin_can_create_admin_and_kitchen_accounts(): void
+    public function test_owner_can_render_all_admin_pages_as_blade_views(): void
     {
-        $this->actingAs(User::factory()->create(['role' => User::ROLE_ADMIN]));
+        $owner = $this->seedOwner();
+        $this->actingAs($owner);
 
-        foreach ([User::ROLE_ADMIN, User::ROLE_KITCHEN] as $role) {
-            $email = $role.'@example.com';
-
-            $this->post(route('admin.users.store'), [
-                'name' => ucfirst($role).' Staff',
-                'email' => $email,
-                'role' => $role,
-                'password' => 'SecureStaffPass2026!',
-                'password_confirmation' => 'SecureStaffPass2026!',
-            ])->assertRedirect(route('admin.users.index'));
-
-            $this->assertDatabaseHas('users', [
-                'email' => $email,
-                'role' => $role,
-            ]);
+        foreach ([
+            'admin.dashboard' => 'Dashboard',
+            'admin.tables.index' => 'Manage Tables',
+            'admin.orders.index' => 'Order Line',
+            'admin.menu.index' => 'Manage Menu',
+            'admin.inventory.index' => 'Inventory',
+            'admin.users.index' => 'Staff',
+        ] as $route => $heading) {
+            $this->get(route($route))
+                ->assertOk()
+                ->assertSee($heading)
+                ->assertSee('backend/css/admin.css')
+                ->assertDontSee('data-page=');
         }
+
+        $this->get(route('admin.menu.index'))->assertSee('Classic Smash Burger');
     }
 
-    public function test_non_admin_cannot_access_staff_account_management(): void
+    public function test_non_management_staff_cannot_access_admin_routes(): void
     {
-        $this->actingAs(User::factory()->create(['role' => User::ROLE_USER]))
-            ->get(route('admin.users.index'))
-            ->assertForbidden();
+        $owner = $this->seedOwner();
+        $waiter = User::query()->create([
+            'restaurant_id' => $owner->restaurant_id,
+            'branch_id' => $owner->defaultBranchId(),
+            'name' => 'Waiter Staff',
+            'email' => 'waiter@example.com',
+            'password' => 'password',
+            'role' => User::ROLE_WAITER,
+            'is_active' => true,
+        ]);
+
+        $this->actingAs($waiter)->get(route('admin.dashboard'))->assertForbidden();
+        $this->actingAs($waiter)->get(route('admin.users.index'))->assertForbidden();
     }
 
-    public function test_kitchen_role_has_no_admin_access_and_can_view_its_dashboard(): void
+    public function test_kitchen_role_has_no_admin_access_and_can_view_its_queue(): void
     {
-        $kitchenUser = User::factory()->create(['role' => User::ROLE_KITCHEN]);
+        $owner = $this->seedOwner();
+        $kitchen = User::query()->create([
+            'restaurant_id' => $owner->restaurant_id,
+            'branch_id' => $owner->defaultBranchId(),
+            'name' => 'Kitchen Staff',
+            'email' => 'kitchen-access@example.com',
+            'password' => 'password',
+            'role' => User::ROLE_KITCHEN,
+            'is_active' => true,
+        ]);
 
-        $this->actingAs($kitchenUser)
-            ->get(route('admin.users.index'))
-            ->assertForbidden();
-
-        $this->actingAs($kitchenUser)
-            ->get(route('dashboard'))
-            ->assertRedirect(route('kitchen.dashboard'));
-
-        $this->actingAs($kitchenUser)
-            ->get(route('kitchen.dashboard'))
+        $this->actingAs($kitchen)->get(route('admin.dashboard'))->assertForbidden();
+        $this->actingAs($kitchen)->get(route('kitchen.dashboard'))
             ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Kitchen/Dashboard'));
+            ->assertSee('backend/css/kitchen.css');
     }
 
-    public function test_non_kitchen_roles_cannot_access_kitchen_dashboard(): void
+    public function test_admin_seeder_provisions_tenant_and_is_idempotent(): void
     {
-        foreach ([User::ROLE_USER, User::ROLE_ADMIN] as $role) {
-            $this->actingAs(User::factory()->create(['role' => $role]))
-                ->get(route('kitchen.dashboard'))
-                ->assertForbidden();
-        }
+        $owner = $this->seedOwner();
+        $this->seed(AdminUserSeeder::class);
+
+        $this->assertSame(User::ROLE_OWNER, $owner->refresh()->role);
+        $this->assertDatabaseCount('restaurants', 1);
+        $this->assertDatabaseCount('branches', 1);
+        $this->assertDatabaseCount('dining_tables', 20);
+        $this->assertDatabaseCount('menu_items', 6);
+        $this->assertTrue(Hash::check('A-Strong-Admin-Password-2026', $owner->password));
     }
 
-    public function test_admin_seeder_creates_the_configured_bootstrap_admin(): void
+    private function seedOwner(): User
     {
         config([
             'admin.bootstrap_admin' => [
-                'name' => 'Bootstrap Admin',
-                'email' => 'bootstrap-admin@example.com',
+                'name' => 'Bootstrap Owner',
+                'email' => 'bootstrap-owner@example.com',
                 'password' => 'A-Strong-Admin-Password-2026',
             ],
         ]);
-
         $this->seed(AdminUserSeeder::class);
 
-        $admin = User::where('email', 'bootstrap-admin@example.com')->firstOrFail();
-
-        $this->assertSame(User::ROLE_ADMIN, $admin->role);
-        $this->assertTrue(Hash::check('A-Strong-Admin-Password-2026', $admin->password));
-    }
-
-    public function test_admin_seeder_is_safe_to_rerun_when_admin_credentials_are_not_configured(): void
-    {
-        config([
-            'admin.bootstrap_admin' => [
-                'name' => '',
-                'email' => '',
-                'password' => '',
-            ],
-        ]);
-        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-
-        $this->seed(AdminUserSeeder::class);
-
-        $this->assertDatabaseHas('users', [
-            'id' => $admin->id,
-            'role' => User::ROLE_ADMIN,
-        ]);
-    }
-
-    public function test_admin_can_view_dashboard_with_account_statistics(): void
-    {
-        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
-
-        $this->actingAs($admin)
-            ->get(route('admin.dashboard'))
-            ->assertOk()
-            ->assertInertia(fn (Assert $page) => $page
-                ->component('Admin/Dashboard')
-                ->where('stats.total', 1)
-                ->where('stats.admins', 1)
-                ->has('recentUsers', 1));
+        return User::query()->where('email', 'bootstrap-owner@example.com')->firstOrFail();
     }
 }

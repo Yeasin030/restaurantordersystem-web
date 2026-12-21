@@ -12,6 +12,8 @@ use Illuminate\Validation\ValidationException;
 
 class LoginRequest extends FormRequest
 {
+    public ?string $authenticatedGuard = null;
+
     /**
      * The resolved rate limiting throttle key.
      */
@@ -47,15 +49,30 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+        $credentials = [
+            ...$this->only('email', 'password'),
+            'is_active' => true,
+        ];
 
-            throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
-            ]);
+        if (Auth::guard('web')->attempt($credentials, $this->boolean('remember'))) {
+            $this->authenticatedGuard = 'web';
+            RateLimiter::clear($this->throttleKey());
+
+            return;
         }
 
-        RateLimiter::clear($this->throttleKey());
+        if (Auth::guard('customers')->attempt($credentials, $this->boolean('remember'))) {
+            $this->authenticatedGuard = 'customers';
+            RateLimiter::clear($this->throttleKey());
+
+            return;
+        }
+
+        RateLimiter::hit($this->throttleKey());
+
+        throw ValidationException::withMessages([
+            'email' => trans('auth.failed'),
+        ]);
     }
 
     /**
@@ -95,6 +112,10 @@ class LoginRequest extends FormRequest
         $user = is_string($email) && $email !== ''
             ? Auth::getProvider()->retrieveByCredentials(['email' => $email])
             : null;
+
+        if ($user === null && is_string($email) && $email !== '') {
+            $user = Auth::guard('customers')->getProvider()->retrieveByCredentials(['email' => $email]);
+        }
 
         return $this->throttleKey = $user
             ? 'user:'.$user->getAuthIdentifier().'|'.$this->ip()

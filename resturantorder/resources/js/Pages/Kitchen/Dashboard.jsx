@@ -1,91 +1,161 @@
-import DeafultLayout from '@/Layouts/DeafultLayout';
-import { Head, Link, usePage } from '@inertiajs/react';
+import KitchenLayout from '@/Layouts/KitchenLayout';
+import { Head, router, usePage } from '@inertiajs/react';
+import { useEffect, useState } from 'react';
 
-const workflow = [
-    { number: '01', title: 'New order', detail: 'Review items and special instructions.', icon: 'fa-bell', style: 'new' },
-    { number: '02', title: 'Preparing', detail: 'Prepare and pack the accepted order.', icon: 'fa-fire-burner', style: 'preparing' },
-    { number: '03', title: 'Ready', detail: 'Mark packed orders ready for pickup.', icon: 'fa-circle-check', style: 'ready' },
+const columns = [
+    { status: 'pending', title: 'New orders', icon: 'fa-bell', action: 'preparing', actionLabel: 'Start preparing' },
+    { status: 'preparing', title: 'Preparing', icon: 'fa-fire-burner', action: 'ready', actionLabel: 'Mark ready' },
+    { status: 'ready', title: 'Ready for pickup', icon: 'fa-circle-check', action: 'completed', actionLabel: 'Complete order' },
 ];
 
-export default function Dashboard() {
-    const user = usePage().props.auth.user;
+function formatElapsed(createdAt, now) {
+    const elapsedSeconds = Math.max(0, Math.floor((now - new Date(createdAt).getTime()) / 1000));
+    const hours = Math.floor(elapsedSeconds / 3600);
+    const minutes = Math.floor((elapsedSeconds % 3600) / 60);
+    const seconds = elapsedSeconds % 60;
+    const pad = (value) => String(value).padStart(2, '0');
+
+    return hours > 0
+        ? `${hours}:${pad(minutes)}:${pad(seconds)}`
+        : `${pad(minutes)}:${pad(seconds)}`;
+}
+
+function KitchenOrderCard({ order, now, nextStatus, actionLabel, processing, onAdvance }) {
+    return (
+        <article className="kitchen-order-card">
+            <header className="kitchen-order-card-header">
+                <div>
+                    <span className="kitchen-order-number">Order {order.order_no}</span>
+                    <span className="kitchen-order-customer">Guest order</span>
+                </div>
+                <span className="kitchen-order-age" title="Time since this order was placed">
+                    <small>Elapsed</small>
+                    <span className="kitchen-order-timer">
+                        <i className="far fa-clock" />
+                        {formatElapsed(order.placed_at, now)}
+                    </span>
+                </span>
+            </header>
+
+            <div className="kitchen-order-meta">
+                <span><i className="fas fa-chair" /> Table {order.dining_table?.name ?? '—'}</span>
+                <span><i className="far fa-calendar" /> {new Date(order.placed_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+            </div>
+
+            <div className="kitchen-order-items">
+                {order.items.map((item) => (
+                    <div className="kitchen-order-item" key={item.id}>
+                        <span className="kitchen-order-item-icon"><i className="fas fa-utensils" /></span>
+                        <span className="kitchen-order-item-name">{item.item_name}</span>
+                        <strong>×{item.qty}</strong>
+                    </div>
+                ))}
+            </div>
+
+            <footer className="kitchen-order-card-footer">
+                <span>{order.items.reduce((quantity, item) => quantity + item.qty, 0)} items · {Number(order.subtotal).toFixed(2)}</span>
+                <button type="button" disabled={processing} onClick={() => onAdvance(order.id, nextStatus)}>
+                    {processing ? 'Updating...' : actionLabel}
+                    {!processing && <i className="fas fa-arrow-right" />}
+                </button>
+            </footer>
+        </article>
+    );
+}
+
+export default function Dashboard({ orders, counts }) {
+    const { errors, flash } = usePage().props;
+    const [now, setNow] = useState(Date.now());
+    const [processingOrderId, setProcessingOrderId] = useState(null);
+
+    useEffect(() => {
+        const timer = window.setInterval(() => setNow(Date.now()), 1000);
+        const refresh = window.setInterval(() => {
+            router.reload({ only: ['orders', 'counts'], preserveScroll: true });
+        }, 15000);
+
+        return () => {
+            window.clearInterval(timer);
+            window.clearInterval(refresh);
+        };
+    }, []);
+
+    const advanceOrder = (orderId, status) => {
+        setProcessingOrderId(orderId);
+        router.patch(route('kitchen.orders.status', orderId), { status }, {
+            preserveScroll: true,
+            onFinish: () => setProcessingOrderId(null),
+        });
+    };
 
     return (
-        <DeafultLayout>
-            <Head title="Kitchen Dashboard" />
-            <div className="account-shell">
-                <main className="kitchen-dashboard">
-                    <header className="kitchen-dashboard-heading">
-                        <div>
-                            <span className="kitchen-eyebrow">Restaurant operations</span>
-                            <h1>Kitchen station</h1>
-                            <p>Welcome, {user.name}. Your kitchen workspace is ready.</p>
-                        </div>
-                        <div className="kitchen-station-status">
-                            <span />
-                            Kitchen station
-                        </div>
-                    </header>
-
-                    <div className="kitchen-dashboard-grid">
-                        <section className="account-card kitchen-queue-card">
-                            <div className="kitchen-card-heading">
-                                <div>
-                                    <span className="kitchen-eyebrow">Live workspace</span>
-                                    <h2>Order queue</h2>
-                                </div>
-                                <span className="kitchen-queue-count">0 active</span>
-                            </div>
-
-                            <div className="kitchen-empty-state">
-                                <div className="kitchen-empty-art">
-                                    <span className="kitchen-art-ring ring-one" />
-                                    <span className="kitchen-art-ring ring-two" />
-                                    <i className="fas fa-bell-slash" />
-                                </div>
-                                <span className="kitchen-empty-label">All clear</span>
-                                <h3>No orders in the queue</h3>
-                                <p>
-                                    New customer orders will appear here when order submission is connected.
-                                </p>
-                                <Link href="/menu" className="account-primary kitchen-menu-link">
-                                    <i className="fas fa-book-open me-2" />
-                                    View restaurant menu
-                                </Link>
-                            </div>
-
-                            <p className="kitchen-demo-note">
-                                <i className="fas fa-circle-info" />
-                                Checkout currently runs as a demo and does not save orders.
-                            </p>
-                        </section>
-
-                        <aside className="account-card kitchen-workflow-card">
-                            <div className="kitchen-card-heading">
-                                <div>
-                                    <span className="kitchen-eyebrow">When orders are enabled</span>
-                                    <h2>Kitchen workflow</h2>
-                                </div>
-                            </div>
-                            <div className="kitchen-workflow-list">
-                                {workflow.map((step, index) => (
-                                    <div className="kitchen-workflow-step" key={step.number}>
-                                        <span className={`kitchen-workflow-icon ${step.style}`}>
-                                            <i className={`fas ${step.icon}`} />
-                                        </span>
-                                        <div>
-                                            <span className="kitchen-step-number">{step.number} / 03</span>
-                                            <h3>{step.title}</h3>
-                                            <p>{step.detail}</p>
-                                        </div>
-                                        {index < workflow.length - 1 && <span className="kitchen-step-connector" />}
-                                    </div>
-                                ))}
-                            </div>
-                        </aside>
+        <KitchenLayout>
+            <Head title="Kitchen Order Line" />
+            <div className="kitchen-page">
+                <header className="kitchen-page-heading">
+                    <div>
+                        <span className="kitchen-eyebrow">Restaurant operations</span>
+                        <h1>Order line</h1>
+                        <p>Review every item and keep orders moving through the kitchen.</p>
                     </div>
-                </main>
+                    <span className="kitchen-live-status">Live order line</span>
+                </header>
+
+                {flash?.status && <div className="kitchen-flash-status" role="status">{flash.status}</div>}
+                {errors?.status && <div className="kitchen-flash-error" role="alert">{errors.status}</div>}
+
+                <section className="kitchen-summary" aria-label="Active order totals">
+                    {columns.map((column) => (
+                        <article className={`kitchen-summary-card ${column.status}`} key={column.status}>
+                            <span className="kitchen-summary-icon"><i className={`fas ${column.icon}`} /></span>
+                            <span><small>{column.title}</small><strong>{counts[column.status]}</strong></span>
+                        </article>
+                    ))}
+                    <div className="kitchen-refresh-note"><i className="fas fa-rotate" /> Updates every 15 seconds</div>
+                </section>
+
+                <section className="kitchen-order-board" aria-label="Kitchen order queue">
+                    {columns.map((column) => {
+                        const columnOrders = orders.filter((order) => order.status === column.status);
+                        return (
+                            <section className={`kitchen-order-column ${column.status}`} key={column.status}>
+                                <header className="kitchen-column-heading">
+                                    <span className={`kitchen-column-icon ${column.status}`}>
+                                        <i className={`fas ${column.icon}`} />
+                                    </span>
+                                    <h2>{column.title}</h2>
+                                    <span className="kitchen-column-count">{columnOrders.length}</span>
+                                </header>
+
+                                <div className="kitchen-column-orders">
+                                    {columnOrders.map((order) => (
+                                        <KitchenOrderCard
+                                            key={order.id}
+                                            order={order}
+                                            now={now}
+                                            nextStatus={column.action}
+                                            actionLabel={column.actionLabel}
+                                            processing={processingOrderId !== null}
+                                            onAdvance={advanceOrder}
+                                        />
+                                    ))}
+                                    {columnOrders.length === 0 && (
+                                        <div className="kitchen-column-empty">
+                                            <i className="fas fa-mug-hot" />
+                                            <span>No {column.status === 'pending' ? 'new' : column.status} orders</span>
+                                        </div>
+                                    )}
+                                </div>
+                            </section>
+                        );
+                    })}
+                </section>
+
+                <p className="kitchen-timer-note">
+                    <i className="fas fa-circle-info" />
+                    The timer starts from the saved order time and continues while the order moves between stations.
+                </p>
             </div>
-        </DeafultLayout>
+        </KitchenLayout>
     );
 }

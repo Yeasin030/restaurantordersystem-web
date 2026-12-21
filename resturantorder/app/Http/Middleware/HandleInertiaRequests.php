@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Customer;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -29,10 +31,18 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user() ?? Auth::guard('customers')->user();
+
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user instanceof Customer
+                    ? $user->only(['id', 'name', 'email', 'phone'])
+                    : $user?->only(['id', 'name', 'email', 'phone', 'role']),
+            ],
+            'flash' => [
+                'order_confirmation' => $request->session()->get('order_confirmation'),
+                'status' => $request->session()->get('status'),
             ],
         ];
     }

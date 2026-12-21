@@ -1,12 +1,14 @@
 import DeafultLayout from '@/Layouts/DeafultLayout'
-import { Link } from '@inertiajs/react'
+import { Link, router } from '@inertiajs/react'
 import React, { useEffect, useState } from 'react'
 import { loadCart, saveCart } from '@/Components/cartStorage'
 
 function Checkout() {
   const [cartItems, setCartItems] = useState(loadCart)
-  const [notice, setNotice] = useState('')
   const [paymentMethod, setPaymentMethod] = useState('cash_on_delivery')
+  const [processing, setProcessing] = useState(false)
+  const [errors, setErrors] = useState({})
+  const [orderConfirmation, setOrderConfirmation] = useState(null)
 
   useEffect(() => {
     saveCart(cartItems)
@@ -23,12 +25,31 @@ function Checkout() {
   }
 
   const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
-  const deliveryFee = cartItems.length > 0 ? 2.5 : 0
-  const total = subtotal + deliveryFee
+  const total = subtotal
+  const cartError = errors.items || Object.entries(errors).find(([key]) => key.startsWith('items.'))?.[1]
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    setNotice('This checkout demo does not submit your contact details or payment. Your cart remains saved in this browser.')
+    setProcessing(true)
+    setErrors({})
+
+    const formData = new FormData(event.currentTarget)
+    const orderData = Object.fromEntries(formData.entries())
+    orderData.payment_method = paymentMethod
+    orderData.items = cartItems.map((item) => ({
+      id: item.id,
+      quantity: item.quantity,
+    }))
+
+    router.post(route('orders.store'), orderData, {
+      preserveScroll: true,
+      onSuccess: (page) => {
+        setOrderConfirmation(page.props.flash?.order_confirmation)
+        setCartItems([])
+      },
+      onError: (validationErrors) => setErrors(validationErrors),
+      onFinish: () => setProcessing(false),
+    })
   }
 
   return (
@@ -44,6 +65,15 @@ function Checkout() {
 
           <div className="row g-4 align-items-start">
             <div className="col-lg-7">
+              {orderConfirmation && (
+                <div className="checkout-order-confirmation" role="status">
+                  <i className="fas fa-circle-check" />
+                  <span>
+                    <strong>Order #{orderConfirmation.number} placed</strong>
+                    <small>Total: ${Number(orderConfirmation.total).toFixed(2)} · The kitchen has received your order.</small>
+                  </span>
+                </div>
+              )}
               <form className="checkout-form-card" onSubmit={handleSubmit}>
                 <div className="checkout-section-heading">
                   <span>01</span>
@@ -57,14 +87,17 @@ function Checkout() {
                   <div className="col-sm-6">
                     <label className="flbl" htmlFor="checkout-name">Full name *</label>
                     <input className="fctrl" id="checkout-name" name="name" autoComplete="name" placeholder="Your name" required />
+                    {errors.name && <small className="checkout-field-error">{errors.name}</small>}
                   </div>
                   <div className="col-sm-6">
                     <label className="flbl" htmlFor="checkout-phone">Phone number *</label>
                     <input className="fctrl" id="checkout-phone" name="phone" type="tel" autoComplete="tel" placeholder="+1 (555) 000-0000" required />
+                    {errors.phone && <small className="checkout-field-error">{errors.phone}</small>}
                   </div>
                   <div className="col-sm-6">
                     <label className="flbl" htmlFor="checkout-email">Email address *</label>
                     <input className="fctrl" id="checkout-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required />
+                    {errors.email && <small className="checkout-field-error">{errors.email}</small>}
                   </div>
                   <div className="col-sm-6">
                     <label className="flbl" htmlFor="checkout-table">Table number *</label>
@@ -74,6 +107,7 @@ function Checkout() {
                         <option value={tableNumber} key={tableNumber}>Table {tableNumber}</option>
                       ))}
                     </select>
+                    {errors.table_number && <small className="checkout-field-error">{errors.table_number}</small>}
                   </div>
                 </div>
 
@@ -116,15 +150,15 @@ function Checkout() {
                 </label>
                 <p className="checkout-payment-note">
                   {paymentMethod === 'online_payment'
-                    ? 'Online payment is not connected yet. No payment will be collected.'
-                    : 'Cash on delivery is available. Order submission is not connected yet.'}
+                    ? 'Online payment is not connected yet. The order will be saved as unpaid.'
+                    : 'Cash on delivery is available. Payment is due when your order arrives.'}
                 </p>
 
-                {notice && <p className="checkout-notice" role="status">{notice}</p>}
-                <button className="checkout-submit" type="submit" disabled={cartItems.length === 0}>
-                  Place order <i className="fas fa-arrow-right" />
+                {cartError && <p className="checkout-notice" role="alert">{cartError}</p>}
+                <button className="checkout-submit" type="submit" disabled={cartItems.length === 0 || processing}>
+                  {processing ? 'Placing order...' : 'Place order'} <i className="fas fa-arrow-right" />
                 </button>
-                <p className="checkout-secure-note"><i className="fas fa-lock" /> This demo does not save or send your payment details.</p>
+                <p className="checkout-secure-note"><i className="fas fa-lock" /> Card details are not collected. Online payments are not processed yet.</p>
               </form>
             </div>
 
@@ -167,10 +201,9 @@ function Checkout() {
                     </div>
                     <div className="checkout-costs">
                       <div><span>Subtotal</span><span>${subtotal.toFixed(2)}</span></div>
-                      <div><span>Delivery</span><span>${deliveryFee.toFixed(2)}</span></div>
                       <div className="checkout-total"><strong>Total</strong><strong>${total.toFixed(2)}</strong></div>
                     </div>
-                    <p className="checkout-delivery-estimate"><i className="fas fa-clock" /> Estimated delivery: 30–45 minutes</p>
+                    <p className="checkout-delivery-estimate"><i className="fas fa-clock" /> Branch service and tax charges, if any, are calculated at checkout.</p>
                   </>
                 )}
               </aside>

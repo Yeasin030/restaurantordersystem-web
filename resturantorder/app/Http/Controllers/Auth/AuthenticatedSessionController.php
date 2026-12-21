@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -33,7 +34,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        if ($request->authenticatedGuard === 'customers') {
+            return redirect('/');
+        }
+
+        return match ($request->user()->role) {
+            User::ROLE_OWNER, User::ROLE_MANAGER => redirect()->route('admin.dashboard'),
+            User::ROLE_KITCHEN => redirect()->route('kitchen.dashboard'),
+            default => redirect('/'),
+        };
     }
 
     /**
@@ -42,6 +51,7 @@ class AuthenticatedSessionController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         Auth::guard('web')->logout();
+        Auth::guard('customers')->logout();
 
         $request->session()->invalidate();
 

@@ -16,7 +16,7 @@ class PasswordController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'current_password' => ['required', 'current_password'],
+            'current_password' => ['required', 'current_password:'.($request->user() instanceof \App\Models\Customer ? 'customers' : 'web')],
             'password' => ['required', Password::defaults(), 'confirmed'],
         ]);
 
