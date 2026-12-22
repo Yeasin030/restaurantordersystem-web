@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as HttpResponse;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -22,13 +23,16 @@ class AuthenticatedSessionController extends Controller
         return Inertia::render('Auth/Login', [
             'canResetPassword' => Route::has('password.request'),
             'status' => session('status'),
+            'csrfToken' => csrf_token(),
+            'oldEmail' => old('email'),
+            'remember' => old('remember', false),
         ]);
     }
 
     /**
      * Handle an incoming authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse
+    public function store(LoginRequest $request): HttpResponse
     {
         $request->authenticate();
 
@@ -39,8 +43,8 @@ class AuthenticatedSessionController extends Controller
         }
 
         return match ($request->user()->role) {
-            User::ROLE_OWNER, User::ROLE_MANAGER => redirect()->route('admin.dashboard'),
-            User::ROLE_KITCHEN => redirect()->route('kitchen.dashboard'),
+            User::ROLE_OWNER, User::ROLE_MANAGER => Inertia::location(route('admin.dashboard')),
+            User::ROLE_KITCHEN => Inertia::location(route('kitchen.dashboard')),
             default => redirect('/'),
         };
     }

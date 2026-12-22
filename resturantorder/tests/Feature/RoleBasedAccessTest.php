@@ -32,6 +32,33 @@ class RoleBasedAccessTest extends TestCase
             ->assertRedirect(route('kitchen.dashboard'));
     }
 
+    public function test_inertia_login_navigates_owner_to_the_admin_workspace(): void
+    {
+        $owner = $this->seedOwner();
+        $this->withHeader('X-Inertia', 'true')
+            ->post('/login', ['email' => $owner->email, 'password' => 'A-Strong-Admin-Password-2026'])
+            ->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', route('admin.dashboard'));
+    }
+
+    public function test_inertia_login_navigates_kitchen_staff_to_the_kitchen_workspace(): void
+    {
+        $owner = $this->seedOwner();
+        $kitchen = User::query()->create([
+            'restaurant_id' => $owner->restaurant_id,
+            'branch_id' => $owner->defaultBranchId(),
+            'name' => 'Kitchen Staff',
+            'email' => 'kitchen-inertia@example.com',
+            'password' => 'KitchenPassword-2026!',
+            'role' => User::ROLE_KITCHEN,
+            'is_active' => true,
+        ]);
+        $this->withHeader('X-Inertia', 'true')
+            ->post('/login', ['email' => $kitchen->email, 'password' => 'KitchenPassword-2026!'])
+            ->assertStatus(409)
+            ->assertHeader('X-Inertia-Location', route('kitchen.dashboard'));
+    }
+
     public function test_customer_registration_creates_customer_model_and_authenticates_customer_guard(): void
     {
         $this->post('/register', [

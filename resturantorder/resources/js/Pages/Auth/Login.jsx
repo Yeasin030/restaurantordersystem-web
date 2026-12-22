@@ -1,20 +1,8 @@
 import DeafultLayout from '@/Layouts/DeafultLayout';
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 
-export default function Login({ status, canResetPassword }) {
-    const { data, setData, post, processing, errors, reset } = useForm({
-        email: '',
-        password: '',
-        remember: false,
-    });
-
-    const submit = (e) => {
-        e.preventDefault();
-
-        post(route('login'), {
-            onFinish: () => reset('password'),
-        });
-    };
+export default function Login({ status, canResetPassword, csrfToken, oldEmail, remember }) {
+    const { errors } = usePage().props;
 
     return (
         <DeafultLayout>
@@ -30,18 +18,18 @@ export default function Login({ status, canResetPassword }) {
 
                     {status && <div className="account-success mb-3">{status}</div>}
 
-                    <form onSubmit={submit}>
+                    <form method="post" action={route('login')} target="_top">
+                        <input type="hidden" name="_token" value={csrfToken} />
                         <div className="account-field">
                             <label htmlFor="email">Email address</label>
                             <input
                                 id="email"
                                 type="email"
                                 name="email"
-                                value={data.email}
+                                defaultValue={oldEmail ?? ''}
                                 className="account-input"
                                 autoComplete="username"
                                 autoFocus
-                                onChange={(e) => setData('email', e.target.value)}
                             />
                             {errors.email && <div className="account-error">{errors.email}</div>}
                         </div>
@@ -52,10 +40,8 @@ export default function Login({ status, canResetPassword }) {
                                 id="password"
                                 type="password"
                                 name="password"
-                                value={data.password}
                                 className="account-input"
                                 autoComplete="current-password"
-                                onChange={(e) => setData('password', e.target.value)}
                             />
                             {errors.password && <div className="account-error">{errors.password}</div>}
                         </div>
@@ -65,8 +51,7 @@ export default function Login({ status, canResetPassword }) {
                                 <input
                                     type="checkbox"
                                     name="remember"
-                                    checked={data.remember}
-                                    onChange={(e) => setData('remember', e.target.checked)}
+                                    defaultChecked={Boolean(remember)}
                                 />{' '}
                                 Remember me
                             </label>
@@ -77,7 +62,7 @@ export default function Login({ status, canResetPassword }) {
                             )}
                         </div>
 
-                        <button className="account-primary login-submit" disabled={processing}>
+                        <button type="submit" className="account-primary login-submit">
                             <i className="fas fa-arrow-right-to-bracket me-2" />
                             Sign in
                         </button>
