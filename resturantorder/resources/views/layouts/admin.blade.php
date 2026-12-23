@@ -48,6 +48,11 @@
                 <a href="{{ route('admin.menu.index') }}" @class(['active' => request()->routeIs('admin.menu.*')])>
                     <i class="fas fa-book-open"></i> Manage menu
                 </a>
+                <a href="{{ route('admin.menu.create') }}"
+   class="{{ request()->routeIs('admin.menu.create') ? 'active' : '' }}">
+    <i class="fas fa-plus"></i>
+    <span>Add item</span>
+</a>
                 <a href="{{ route('admin.inventory.index') }}" @class(['active' => request()->routeIs('admin.inventory.*')])>
                     <i class="fas fa-boxes"></i> Inventory
                 </a>

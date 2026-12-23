@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+
 Route::get('/', function () {
     return Inertia::render('Home');
 });
@@ -60,6 +61,8 @@ Route::middleware(['auth:web', 'role:owner,manager'])->prefix('admin')->name('ad
     Route::patch('/orders/{order}/status', [OrderStatusController::class, 'update'])->name('orders.status');
     Route::get('/menu', [AdminMenuController::class, 'index'])->name('menu.index');
     Route::post('/menu', [AdminMenuController::class, 'store'])->name('menu.store');
+    Route::get('/menu/create', [AdminMenuController::class, 'create'])
+    ->name('menu.create');
     Route::patch('/menu/{item}', [AdminMenuController::class, 'update'])->name('menu.update');
     Route::delete('/menu/{item}', [AdminMenuController::class, 'destroy'])->name('menu.destroy');
     Route::get('/inventory', [AdminInventoryController::class, 'index'])->name('inventory.index');
